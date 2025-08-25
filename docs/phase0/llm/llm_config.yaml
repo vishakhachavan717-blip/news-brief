@@ -1,0 +1,12 @@
+provider: "<choose: openai|anthropic|local-ollama>"
+model: "<e.g., gpt-4o-mini or llama3:8b>"
+max_input_tokens: 4000
+max_output_tokens: 400
+summary_style: "concise-bullets"
+budget:
+  currency: "USD"
+  monthly_cap: 10
+  per_article_token_cap: 3000
+caching:
+  enable: true
+  hash_fields: ["title","url","source.name","content"]

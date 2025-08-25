@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Article",
+  "type": "object",
+  "required": ["id", "title", "url", "source", "published_at"],
+  "properties": {
+    "id": {"type": "string", "description": "Stable unique id (hash of url)"},
+    "title": {"type": "string"},
+    "url": {"type": "string", "format": "uri"},
+    "canonical_url": {"type": "string", "format": "uri"},
+    "source": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": {"type": "string"},
+        "url": {"type": "string", "format": "uri"},
+        "api_source": {"type": "string"}
+      }
+    },
+    "author": {"type": "string"},
+    "published_at": {"type": "string", "format": "date-time"},
+    "fetched_at": {"type": "string", "format": "date-time"},
+    "language": {"type": "string", "description": "IETF BCP 47 tag"},
+    "image_url": {"type": "string", "format": "uri"},
+    "topics": {"type": "array", "items": {"type": "string"}},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "excerpt": {"type": "string"},
+    "content": {"type": "string"},
+    "summary": {
+      "type": "object",
+      "properties": {
+        "bullets": {"type": "array", "items": {"type": "string"}},
+        "tone": {"type": "string"},
+        "hash": {"type": "string"}
+      }
+    },
+    "dedupe_key": {"type": "string", "description": "sha256(url|title|source.name)"},
+    "attribution": {"type": "string"}
+  }
+}

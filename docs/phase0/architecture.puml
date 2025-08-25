@@ -1,0 +1,22 @@
+@startuml
+skinparam shadowing false
+skinparam componentStyle rectangle
+
+actor User
+node "Web App (Frontend)" as FE
+node "Backend API" as BE
+node "Ingestion Worker" as ING
+database "DB" as DB
+cloud "LLM Provider" as LLM
+cloud "RSS/APIs" as SRC
+
+User --> FE : browse feed, search, save, feedback
+FE --> BE : REST/JSON
+ING --> SRC : fetch RSS + API
+ING --> DB : upsert articles
+BE --> DB : query articles, saves, feedback
+BE --> LLM : summarize (with token budget + cache)
+BE --> DB : store summaries, feedback
+FE --> BE : topic explorer, article page
+
+@enduml
