@@ -1,0 +1,6 @@
+# Token budget and summarization settings
+per_article_token_cap: 2500   # adjust 2000-3000 based on your comfort
+max_output_tokens: 350        # keep small since we return bullets
+caching: true                 # enable caching
+hash_fields: true             # enable hashing
+batch_summarization: true     # group multiple articles when allowed
