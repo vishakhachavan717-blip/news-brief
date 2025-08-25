@@ -1,0 +1,7 @@
+﻿{
+  "id": "sha256:123",
+  "title": "Sample Title",
+  "url": "https://example.com/x",
+  "source": { "name": "Example" },
+  "published_at": "2025-08-01T09:00:00Z"
+}
